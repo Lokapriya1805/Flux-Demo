@@ -14,9 +14,9 @@ namespace Flux {
 
     [TestFixture]
     public class FluxTests {
+        public static readonly string WorkDir = Path.GetFullPath (Path.Combine (Path.GetDirectoryName 
+            (Assembly.GetExecutingAssembly ().Location)!, @"..\..\.."));
 
-        public static readonly string WorkDir = Directory.GetParent (Directory.GetParent (Directory.GetParent
-        (Directory.GetParent (Assembly.GetExecutingAssembly ().Location).FullName).FullName).FullName).FullName;
         public static readonly string PartsDir = Path.Combine (WorkDir, "Parts");
 
         [Test]
@@ -38,7 +38,7 @@ namespace Flux {
         }
 
         [Test]
-        public void part_workflow () {
+        public void Part_workflow () {
             // 1. Open Flux Application
             var app = Application.Launch (@"C:\Program Files\Metamation\Flux\Bin\Flux.exe");
             var mainWindow = app.GetMainWindow (new UIA3Automation ());
@@ -67,7 +67,7 @@ namespace Flux {
         }
 
         [Test]
-        public void job_workflow () {
+        public void Job_workflow () {
             // 1. Open Flux Application
             var app = Application.Launch (@"C:\Program Files\Metamation\Flux\Bin\Flux.exe");
             var mainWindow = app.GetMainWindow (new UIA3Automation ());
@@ -79,7 +79,7 @@ namespace Flux {
             var btn = mainWindow?.FindFirstChild (a => a.ByName ("Open"))?.FindFirstDescendant (a => a.ByClassName ("Edit")).AsTextBox ();
             btn?.Text = Path.Combine (PartsDir, "Add.fxjob");
             Keyboard.Type (VirtualKeyShort.ENTER);
-            Wait.UntilResponsive (mainWindow, TimeSpan.FromSeconds (2));
+            Wait.UntilResponsive (mainWindow!, TimeSpan.FromSeconds (2));
             var jobWin = mainWindow?.FindFirstChild (a => a.ByAutomationId ("NewJobWindow"));
             jobWin?.FindFirstDescendant (a => a.ByName ("layouts"))?.Click ();
             jobWin?.FindFirstChild (a => a.ByName ("layouts"))?.Click ();
@@ -108,10 +108,10 @@ namespace Flux {
                         tests.Open_NewJobDialog ();
                         break;
                     case "2":
-                        tests.part_workflow ();
+                        tests.Part_workflow ();
                         break;
                     case "3":
-                        tests.job_workflow ();
+                        tests.Job_workflow ();
                         break;
                     default:
                         Console.WriteLine ("Unknown test number");

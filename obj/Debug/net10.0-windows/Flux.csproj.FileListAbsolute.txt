@@ -117,3 +117,4 @@ C:\Users\Venugopallo\source\repos\Flux\bin\Debug\net10.0-windows\zh-Hant\Microso
 C:\Users\Venugopallo\source\repos\Flux\bin\Debug\net10.0-windows\runtimes\win\lib\net8.0\System.Management.dll
 C:\Users\Venugopallo\source\repos\Flux\obj\Debug\net10.0-windows\Flux.csproj.Up2Date
 C:\Users\Venugopallo\source\repos\Flux\obj\Debug\net10.0-windows\Flux.genruntimeconfig.cache
+C:\Users\Venugopallo\source\repos\Flux\obj\Debug\net10.0-windows\Flux.sourcelink.json
