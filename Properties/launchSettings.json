@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "Flux": {
+      "commandName": "Project",
+      "commandLineArgs": "3"
+    }
+  }
+}
