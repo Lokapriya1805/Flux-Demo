@@ -11,7 +11,6 @@ using System.Security.Cryptography.X509Certificates;
 
 namespace Flux {
 
-
     [TestFixture]
     public class FluxTests {
         public static readonly string WorkDir = Path.GetFullPath (Path.Combine (Path.GetDirectoryName 
@@ -52,10 +51,10 @@ namespace Flux {
             Thread.Sleep (500);
 
             // 3. Perform Laser tooling, Nesting and Generate NC
-            Keyboard.Type (VirtualKeyShort.KEY_L);
+            Keyboard.Type (VirtualKeyShort.KEY_L); // laser tooling
             Thread.Sleep (500);
-            Keyboard.Type (VirtualKeyShort.KEY_N);
-            Keyboard.Type (VirtualKeyShort.KEY_C);
+            Keyboard.Type (VirtualKeyShort.KEY_N); // nesting
+            Keyboard.Type (VirtualKeyShort.KEY_C); // Create NC
 
             // 4. Check whether NC code and Report are generated
             string ncFilePath = @"C:\ProgramData\Metamation\Flux\Output\Code\Test1.LST";
@@ -80,13 +79,15 @@ namespace Flux {
             btn?.Text = Path.Combine (PartsDir, "Add.fxjob");
             Keyboard.Type (VirtualKeyShort.ENTER);
             Wait.UntilResponsive (mainWindow!, TimeSpan.FromSeconds (2));
+
+            // 3. Generate layouts
             var jobWin = mainWindow?.FindFirstChild (a => a.ByAutomationId ("NewJobWindow"));
             jobWin?.FindFirstDescendant (a => a.ByName ("layouts"))?.Click ();
             jobWin?.FindFirstChild (a => a.ByName ("layouts"))?.Click ();
             Wait.UntilInputIsProcessed (TimeSpan.FromSeconds (15));
             mainWindow?.FindFirstChild (a => a.ByAutomationId ("NewJobWindow"))?.FindFirstDescendant (a => a.ByName ("Create N_C"))?.Click ();
 
-            // 3. Check whether NC code and Report are generated
+            // 4. Check whether NC code and Report are generated
             string[] ncFilePaths ={@"C:\ProgramData\Metamation\Flux\Output\Code\Add_1.LST",
                 @"C:\ProgramData\Metamation\Flux\Output\Code\Add_2.LST"};
 
