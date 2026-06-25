@@ -46,15 +46,15 @@ namespace Flux {
             Keyboard.Type (VirtualKeyShort.KEY_O);
             Thread.Sleep (500);
             var btn = mainWindow?.FindFirstChild (a => a.ByName ("Open"))?.FindFirstDescendant (a => a.ByClassName ("Edit")).AsTextBox ();
+            Wait.UntilResponsive (mainWindow!, TimeSpan.FromSeconds (1));
             btn?.Text = Path.Combine (PartsDir, "Test1.fx");
             Keyboard.Type (VirtualKeyShort.ENTER);
-            Wait.UntilInputIsProcessed (TimeSpan.FromSeconds (1));
 
             // 3. Perform Laser tooling, Nesting and Generate NC
             Keyboard.Type (VirtualKeyShort.KEY_L); // laser tooling
             Thread.Sleep (500);
             Keyboard.Type (VirtualKeyShort.KEY_N); // nesting
-            Keyboard.Type (VirtualKeyShort.KEY_C); // Create NC
+            Keyboard.Type (VirtualKeyShort.KEY_C); // create NC
 
             // 4. Check whether NC code and Report are generated
             string ncFilePath = @"C:\ProgramData\Metamation\Flux\Output\Code\Test1.LST";
@@ -76,14 +76,16 @@ namespace Flux {
             Keyboard.Type (VirtualKeyShort.KEY_O);
             Thread.Sleep (500);
             var btn = mainWindow?.FindFirstChild (a => a.ByName ("Open"))?.FindFirstDescendant (a => a.ByClassName ("Edit")).AsTextBox ();
+            Wait.UntilResponsive (mainWindow!, TimeSpan.FromSeconds (1));
             btn?.Text = Path.Combine (PartsDir, "Add.fxjob");
             Keyboard.Type (VirtualKeyShort.ENTER);
-            Wait.UntilResponsive (mainWindow!, TimeSpan.FromSeconds (2));
+            Thread.Sleep (1000);
 
             // 3. Generate layouts
             /*var jobWin = mainWindow?.FindFirstChild (a => a.ByAutomationId ("NewJobWindow"));
-            jobWin?.FindFirstDescendant (a => a.ByName ("layouts"))?.Click ();
-            jobWin?.FindFirstChild (a => a.ByName ("layouts"))?.Click ();*/
+            jobWin?.FindFirstDescendant (a => a.ByName ("layouts"))?.Click ();*/
+            //GenerateLayouts (mainWindow!);
+            Keyboard.Type (VirtualKeyShort.KEY_P);
             Keyboard.Type (VirtualKeyShort.KEY_L);
             Wait.UntilInputIsProcessed (TimeSpan.FromSeconds (15));
             mainWindow?.FindFirstChild (a => a.ByAutomationId ("NewJobWindow"))?.FindFirstDescendant (a => a.ByName ("Create N_C"))?.Click ();
@@ -121,8 +123,19 @@ namespace Flux {
                 }
             }
         }
+        /*public static void GenerateLayouts (AutomationElement mainWindow) {
+            Keyboard.Type (VirtualKeyShort.KEY_L);
+            Thread.Sleep (1000);
+            WaitForStopToFinish (mainWindow!);
+        }*/
+        //internal static void WaitWhileTrue (Func<bool> checkMethod, int wait = 10) => Retry.WhileTrue (checkMethod, TimeSpan.FromSeconds (wait), TimeSpan.FromSeconds (0.1));
+
+         /*static void WaitForStopToFinish (AutomationElement mainWindow, int delay = 15) {
+            var stopBtn = mainWindow.FindFirstDescendant (c => c.ByName ("Stop"));
+            if (stopBtn != null) WaitWhileTrue (() => stopBtn != null, delay);*/
+        }
     }
-}
+
 
 
 

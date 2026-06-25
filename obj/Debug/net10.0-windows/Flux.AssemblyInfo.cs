@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Flux")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cb865d6d697466e3a78b6b77d3776c72acf084c2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d1857eb2900693f118685ddb2fd25bc0ddfbafac")]
 [assembly: System.Reflection.AssemblyProductAttribute("Flux")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Flux")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
