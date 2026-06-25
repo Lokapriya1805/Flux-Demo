@@ -48,7 +48,7 @@ namespace Flux {
             var btn = mainWindow?.FindFirstChild (a => a.ByName ("Open"))?.FindFirstDescendant (a => a.ByClassName ("Edit")).AsTextBox ();
             btn?.Text = Path.Combine (PartsDir, "Test1.fx");
             Keyboard.Type (VirtualKeyShort.ENTER);
-            Thread.Sleep (500);
+            Wait.UntilInputIsProcessed (TimeSpan.FromSeconds (1));
 
             // 3. Perform Laser tooling, Nesting and Generate NC
             Keyboard.Type (VirtualKeyShort.KEY_L); // laser tooling
@@ -81,9 +81,10 @@ namespace Flux {
             Wait.UntilResponsive (mainWindow!, TimeSpan.FromSeconds (2));
 
             // 3. Generate layouts
-            var jobWin = mainWindow?.FindFirstChild (a => a.ByAutomationId ("NewJobWindow"));
+            /*var jobWin = mainWindow?.FindFirstChild (a => a.ByAutomationId ("NewJobWindow"));
             jobWin?.FindFirstDescendant (a => a.ByName ("layouts"))?.Click ();
-            jobWin?.FindFirstChild (a => a.ByName ("layouts"))?.Click ();
+            jobWin?.FindFirstChild (a => a.ByName ("layouts"))?.Click ();*/
+            Keyboard.Type (VirtualKeyShort.KEY_L);
             Wait.UntilInputIsProcessed (TimeSpan.FromSeconds (15));
             mainWindow?.FindFirstChild (a => a.ByAutomationId ("NewJobWindow"))?.FindFirstDescendant (a => a.ByName ("Create N_C"))?.Click ();
 
