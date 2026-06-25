@@ -11,7 +11,6 @@ using System.Security.Cryptography.X509Certificates;
 
 namespace Flux {
 
-
     [TestFixture]
     public class FluxTests {
         public static readonly string WorkDir = Path.GetFullPath (Path.Combine (Path.GetDirectoryName 
@@ -26,11 +25,11 @@ namespace Flux {
             var mainWindow = app.GetMainWindow (new UIA3Automation ());
 
             // 2. Click New job
-            var newJobButton = mainWindow?.FindFirstChild ("CmdBar")?.FindFirstChild (a => a.ByName ("new job"));
-            newJobButton?.Click ();
+            mainWindow?.FindFirstChild (a => a.ByAutomationId("CmdBar"))?.FindFirstChild (a => a.ByName ("new job"))?.Click ();
+            var newjobdialog = mainWindow?.FindFirstChild (a => a.ByName ("NewJobDlg"));
 
             // 3. Checks Newjob dialog is opened or not
-            Assert.IsNotNull (newJobButton, "New job dialog is not found");
+            Assert.IsNotNull (newjobdialog, "New job dialog is not found");
             Thread.Sleep (300);
             Keyboard.Type (VirtualKeyShort.ESC); // close the job dialog
             Wait.UntilInputIsProcessed (TimeSpan.FromMilliseconds (100));
@@ -49,14 +48,13 @@ namespace Flux {
             var btn = mainWindow?.FindFirstChild (a => a.ByName ("Open"))?.FindFirstDescendant (a => a.ByClassName ("Edit")).AsTextBox ();
             btn?.Text = Path.Combine (PartsDir, "Test1.fx");
             Keyboard.Type (VirtualKeyShort.ENTER);
-            Thread.Sleep (500);
 
             // 3. Perform Laser tooling, Nesting and Generate NC
-            Keyboard.Type (VirtualKeyShort.KEY_L);
-            Thread.Sleep (500);
-            Keyboard.Type (VirtualKeyShort.KEY_N);
-            Keyboard.Type (VirtualKeyShort.KEY_C);
-
+            Thread.Sleep (1000);
+            Keyboard.Type (VirtualKeyShort.KEY_L); // laser tooling
+            Keyboard.Type (VirtualKeyShort.KEY_N); // nesting
+            Keyboard.Type (VirtualKeyShort.KEY_C); // create NC
+            
             // 4. Check whether NC code and Report are generated
             string ncFilePath = @"C:\ProgramData\Metamation\Flux\Output\Code\Test1.LST";
             string ncReport = @"C:\Flux\Output\Report\130167\Test1.html";
@@ -71,7 +69,6 @@ namespace Flux {
             // 1. Open Flux Application
             var app = Application.Launch (@"C:\Program Files\Metamation\Flux\Bin\Flux.exe");
             var mainWindow = app.GetMainWindow (new UIA3Automation ());
-            Thread.Sleep (300);
 
             // 2. Load the job file
             Keyboard.Type (VirtualKeyShort.KEY_O);
@@ -79,14 +76,18 @@ namespace Flux {
             var btn = mainWindow?.FindFirstChild (a => a.ByName ("Open"))?.FindFirstDescendant (a => a.ByClassName ("Edit")).AsTextBox ();
             btn?.Text = Path.Combine (PartsDir, "Add.fxjob");
             Keyboard.Type (VirtualKeyShort.ENTER);
-            Wait.UntilResponsive (mainWindow!, TimeSpan.FromSeconds (2));
-            var jobWin = mainWindow?.FindFirstChild (a => a.ByAutomationId ("NewJobWindow"));
-            jobWin?.FindFirstDescendant (a => a.ByName ("layouts"))?.Click ();
-            jobWin?.FindFirstChild (a => a.ByName ("layouts"))?.Click ();
+            Thread.Sleep (1000);
+
+            // 3. Generate layouts
+            /*var jobWin = mainWindow?.FindFirstChild (a => a.ByAutomationId ("NewJobWindow"));
+            jobWin?.FindFirstDescendant (a => a.ByName ("layouts"))?.Click ();*/
+            //GenerateLayouts (mainWindow!);
+            Keyboard.Type (VirtualKeyShort.KEY_P);
+            Keyboard.Type (VirtualKeyShort.KEY_L);
             Wait.UntilInputIsProcessed (TimeSpan.FromSeconds (15));
             mainWindow?.FindFirstChild (a => a.ByAutomationId ("NewJobWindow"))?.FindFirstDescendant (a => a.ByName ("Create N_C"))?.Click ();
 
-            // 3. Check whether NC code and Report are generated
+            // 4. Check whether NC code and Report are generated
             string[] ncFilePaths ={@"C:\ProgramData\Metamation\Flux\Output\Code\Add_1.LST",
                 @"C:\ProgramData\Metamation\Flux\Output\Code\Add_2.LST"};
 
@@ -119,8 +120,19 @@ namespace Flux {
                 }
             }
         }
+        /*public static void GenerateLayouts (AutomationElement mainWindow) {
+            Keyboard.Type (VirtualKeyShort.KEY_L);
+            Thread.Sleep (1000);
+            WaitForStopToFinish (mainWindow!);
+        }*/
+        //internal static void WaitWhileTrue (Func<bool> checkMethod, int wait = 10) => Retry.WhileTrue (checkMethod, TimeSpan.FromSeconds (wait), TimeSpan.FromSeconds (0.1));
+
+         /*static void WaitForStopToFinish (AutomationElement mainWindow, int delay = 15) {
+            var stopBtn = mainWindow.FindFirstDescendant (c => c.ByName ("Stop"));
+            if (stopBtn != null) WaitWhileTrue (() => stopBtn != null, delay);*/
+        }
     }
-}
+
 
 
 
