@@ -46,16 +46,15 @@ namespace Flux {
             Keyboard.Type (VirtualKeyShort.KEY_O);
             Thread.Sleep (500);
             var btn = mainWindow?.FindFirstChild (a => a.ByName ("Open"))?.FindFirstDescendant (a => a.ByClassName ("Edit")).AsTextBox ();
-            Wait.UntilResponsive (mainWindow!, TimeSpan.FromSeconds (1));
             btn?.Text = Path.Combine (PartsDir, "Test1.fx");
             Keyboard.Type (VirtualKeyShort.ENTER);
 
             // 3. Perform Laser tooling, Nesting and Generate NC
+            Thread.Sleep (1000);
             Keyboard.Type (VirtualKeyShort.KEY_L); // laser tooling
-            Thread.Sleep (500);
             Keyboard.Type (VirtualKeyShort.KEY_N); // nesting
             Keyboard.Type (VirtualKeyShort.KEY_C); // create NC
-
+            
             // 4. Check whether NC code and Report are generated
             string ncFilePath = @"C:\ProgramData\Metamation\Flux\Output\Code\Test1.LST";
             string ncReport = @"C:\Flux\Output\Report\130167\Test1.html";
@@ -70,13 +69,11 @@ namespace Flux {
             // 1. Open Flux Application
             var app = Application.Launch (@"C:\Program Files\Metamation\Flux\Bin\Flux.exe");
             var mainWindow = app.GetMainWindow (new UIA3Automation ());
-            Thread.Sleep (300);
 
             // 2. Load the job file
             Keyboard.Type (VirtualKeyShort.KEY_O);
             Thread.Sleep (500);
             var btn = mainWindow?.FindFirstChild (a => a.ByName ("Open"))?.FindFirstDescendant (a => a.ByClassName ("Edit")).AsTextBox ();
-            Wait.UntilResponsive (mainWindow!, TimeSpan.FromSeconds (1));
             btn?.Text = Path.Combine (PartsDir, "Add.fxjob");
             Keyboard.Type (VirtualKeyShort.ENTER);
             Thread.Sleep (1000);
