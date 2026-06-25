@@ -25,11 +25,11 @@ namespace Flux {
             var mainWindow = app.GetMainWindow (new UIA3Automation ());
 
             // 2. Click New job
-            var newJobButton = mainWindow?.FindFirstChild ("CmdBar")?.FindFirstChild (a => a.ByName ("new job"));
-            newJobButton?.Click ();
+            mainWindow?.FindFirstChild (a => a.ByAutomationId("CmdBar"))?.FindFirstChild (a => a.ByName ("new job"))?.Click ();
+            var newjobdialog = mainWindow?.FindFirstChild (a => a.ByName ("NewJobDlg"));
 
             // 3. Checks Newjob dialog is opened or not
-            Assert.IsNotNull (newJobButton, "New job dialog is not found");
+            Assert.IsNotNull (newjobdialog, "New job dialog is not found");
             Thread.Sleep (300);
             Keyboard.Type (VirtualKeyShort.ESC); // close the job dialog
             Wait.UntilInputIsProcessed (TimeSpan.FromMilliseconds (100));
